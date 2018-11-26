@@ -3,5 +3,7 @@
 [Example 1:  A simple fill](https://github.com/gsalaman/DualRingLED/wiki/Example-1:--a-simple-fill)  
 
 # Resources
+[Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)
 
-Colors
+# DualRingLED functions
+
