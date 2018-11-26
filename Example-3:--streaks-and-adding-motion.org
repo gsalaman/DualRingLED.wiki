@@ -1,0 +1,65 @@
+We're gonna get a little more complicated with this example...let's draw a pattern and move it around.
+
+DualRingLED provides a couple different pre-set motion patterns; for this example, we'll use "streaks".  
+Think of a "streak" as a comet...it's got a "head" color, and fades into it's "tail" color.  Each streak applies to an individual ring, so you can have "inner" streaks and "outer" streaks.  In addition, streaks can either be oriented clockwise or counter-clockwise.  Thus, we have the following four streak functions in our library:
+- inner clockwise
+- inner counter-clockwise
+- outer clockwise
+- outer counter-clockwise
+
+Each of these "streaks" are defined by specifying a "length" (how many LEDs long is our streak), a head color (using the CRGB color), and a background color (also a CRGB color).
+
+In this example, we'll make two streaks going clockwise...one in the inner ring, one in the outer ring.  Since there are more LEDs in the outer ring, we'll make that one longer.
+  To make these streaks, we'll put the initialization in the setup function:
+
+#+BEGIN_EXAMPLE
+void setup()
+{
+    myLights.begin();
+    myLights.makeInnerClockwiseStreak(6, CRGB::Blue, CRGB::Red);
+    myLights.makeOuterClockwiseStreak(9, CRGB::Blue, CRGB::Red);
+    ...
+#+END_EXAMPLE
+Note that both streaks have a "Red" head and "Blue" background.  The inner streak is length 6; the outer one is length 9.
+
+To move our lights, DualRingLED provides four "rotate" functions:
+- rotateInnerClockwise
+- rotateInnerCounterClockwise
+- rotateOuterClockwise
+- rotateOuterCounterClockwise
+Each of these rotates the inner or outer ring one led either clockwise or counter-clockwise.
+
+You can combine these into a "run" function that the DualRingLED library will use to move the lights.  This function needs to return void, and take no parameters.  In our example, I'm gonna call it "moveLights", and use it to rotate both streaks clockwise:
+#+BEGIN_EXAMPLE
+void moveLights( void )
+{
+  myLights.rotateInnerClockwise();
+  myLights.rotateOuterClockwise();  
+}
+#+END_EXAMPLE
+
+Now we need to tell the DualRingLED library about this run function, so it knows how to move the lights.  We do that in the setup function using "setRunFunc".  The full setup function is:
+#+BEGIN_EXAMPLE
+void setup()
+{
+    myLights.begin();
+    myLights.makeInnerClockwiseStreak(6, CRGB::Blue, CRGB::Red);
+    myLights.makeOuterClockwiseStreak(9, CRGB::Blue, CRGB::Red);
+    myLights.setRunFunc(moveLights);
+}
+#+END_EXAMPLE
+Finally, we need to tweak the loop a little.  The actual call to "run" inside of the loop function takes an optional "delay"...and with our motion, we need to slow down the loops a little.  As such, we're gonna add 100 ms of delay each time through the loop, which now looks like this:
+
+#+BEGIN_EXAMPLE
+void loop()
+{
+    myLights.run(100);
+}
+#+END_EXAMPLE
+
+The full sketch can be found here.  Try playing around with different streak sizes, colors, rotations, etc.
+
+
+
+
+
