@@ -49,8 +49,33 @@ void loop()
 
 Ta Da!
 
-The full sketch can be found here:
+The full sketch is shown below, and can be found [[https://github.com/gsalaman/dualRing_client/blob/Example_1/dualRing_client.ino][here]]
 
+#+BEGIN_EXAMPLE
+/*===========================================================
+ * Dual Ring LED Client 
+ * 
+ * Excercise 1:  your first fill!
+ */
+
+#include "DualRingLED.h"
+
+// Which pin to use for DualRingLED control
+#define LED_PIN    6
+
+DualRingLED myLights(LED_PIN);
+
+void setup()
+{
+    myLights.begin();
+    myLights.fillAll(CRGB::Blue);
+}
+
+void loop()
+{
+    myLights.run();
+}
+#+END_EXAMPLE
 
 
 
