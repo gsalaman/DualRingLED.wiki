@@ -1,0 +1,4 @@
+** Description
+Fills the outer ring LEDs with the specified color.
+** Prototype
+fillOuter(CRGB color);
