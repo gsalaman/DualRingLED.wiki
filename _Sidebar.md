@@ -5,5 +5,7 @@
 ## Resources
 [Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)
 
-## DualRingLED functions
-
+## References
+[fillAll](https://github.com/gsalaman/DualRingLED/wiki/fillAll)
+[fillInner](https://github.com/gsalaman/DualRingLED/wiki/fillInner)
+[fillOuter](https://github.com/gsalaman/DualRingLED/wiki/fillOuter)
