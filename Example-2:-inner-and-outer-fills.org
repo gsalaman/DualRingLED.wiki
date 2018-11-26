@@ -1,11 +1,11 @@
 Now that we've got the framework in place, we're gonna change our sketch a little to fill the inner and outer rings with different colors.  Let's make the inner ring red, and the outer ring green.  Here's how "setup" looks now:
-#-BEGIN_EXAMPLE
+#+BEGIN_EXAMPLE
 void setup()
 {
     myLights.begin();
     myLights.fillOuter(CRGB::Green);
     myLights.fillInner(CRGB::Red);
 }
-#-END_EXAMPLE
+#+END_EXAMPLE
 
 This sketch can be found 
