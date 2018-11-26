@@ -57,7 +57,7 @@ void loop()
 }
 #+END_EXAMPLE
 
-The full sketch can be found here.  Try playing around with different streak sizes, colors, rotations, etc.
+The full sketch can be found [[https://github.com/gsalaman/dualRing_client/tree/Example_3][here]].  Try playing around with different streak sizes, colors, rotations, etc.
 
 
 
