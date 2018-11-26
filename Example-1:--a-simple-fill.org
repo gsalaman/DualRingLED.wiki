@@ -1,0 +1,58 @@
+We're going to be using the DualRingLED library to control our lights.  Download this library to your Arduino development environment...the .cpp and .h files need to be in the DualRingLED folder in your "libraries" folder.
+
+For this first example, we're going to do a simple "fill"...turning on all the leds to a single color.
+
+First, we need a couple background steps:
+- Include "DualRingLED.H" at the top of your sketch.
+- Make a DualRingLED object, passing the pin you are using to control the LEDs (that yellow wire...)
+
+I'm using pin 6 in my example...so the top of my sketch looks like this:
+#+BEGIN_EXAMPLE
+#include "DualRingLED.h"
+
+// Which pin to use for DualRingLED control
+#define LED_PIN    6
+
+DualRingLED myLights(LED_PIN);
+#+END_EXAMPLE
+
+Next, in the setup function:
+- call the "begin" function for your object.
+- call the "fillAll" function, passing a color.
+
+A note on colors:  we use CRGB definitions for colors...you can see a more full definition here.  Simple colors are:
+- CRGB::Red
+- CRGB::Blue
+- CRGB::Green
+- CRGB::Yellow
+- CRGB::Purple
+
+etc...
+
+
+Pick a color you want the lights to be, and use that in the fillAll function.  I'm gonna pick CRGB::Blue...and your setup function should look like this:
+#+BEGIN_EXAMPLE
+void setup()
+{
+    myLights.begin();
+    myLights.fillAll(CRGB::Blue);
+}
+#+END_EXAMPLE
+
+Finally, we need to tell the driver to "go".  This happens in the main loop...with a call to "run":
+#+BEGIN_EXAMPLE
+void loop()
+{
+    myLights.run();
+}
+#+END_EXAMPLE
+
+Ta Da!
+
+The full sketch can be found here:
+
+
+
+
+
+
