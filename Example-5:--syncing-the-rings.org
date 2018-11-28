@@ -17,3 +17,31 @@ void moveLights( void )
 Note that it is a *static* variable...this means it preserves it's value across function calls.  It's kinda like using a global variable, except that it can *ONLY* be accessed inside this function.  This is a good software practice for a couple reasons:
 - it puts the variable definition closer to where it's used, making it easier to read and understand  
 - it means it can't be modified *OUTSIDE* of it's intended scope...which gives a level of protection
+
+So now, how do we use it?  We'll count from 0 to 2 (since I'm a zero-based C guy).  On all phases, we'll increment the outer ring, but we'll only increment the inner ring in phases 0 and 2.  I'm gonna use a case/switch statement, which looks like this:
+#+BEGIN_EXAMPLE
+  switch (phase)
+  {
+    case 0: 
+    case 2:
+      myLights.rotateInnerClockwise();
+      myLights.rotateOuterClockwise();
+    break;
+
+    case 1:
+      myLights.rotateOuterClockwise();
+    break;
+  }
+#+END_EXAMPLE
+
+Yes, there are other ways to write this...could have used the "default" case for 0 and 2, could have used just an "if" statement for phase==1, etc etc.   Feel free to implement this however you'd like.  :)
+
+
+Finally, we need to update "phase" every time through the function:
+#+BEGIN_EXAMPLE
+  phase++;
+
+  if (phase == 3) phase = 0;
+
+}
+#+END_EXAMPLE
