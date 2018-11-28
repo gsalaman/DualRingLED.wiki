@@ -3,7 +3,8 @@
 * [Example 1:  A simple fill](https://github.com/gsalaman/DualRingLED/wiki/Example-1:--a-simple-fill)  
 * [Example 2:  inner and outer fills](https://github.com/gsalaman/DualRingLED/wiki/Example-2:-inner-and-outer-fills)  
 * [Example 3:  Streaks and adding motion](https://github.com/gsalaman/DualRingLED/wiki/Example-3:--streaks-and-adding-motion)   
-* [Example 4:  using the innerLEDs and outerLEDs arrays](https://github.com/gsalaman/DualRingLED/wiki/Example-4:--setting-LEDs-via-the-innerLEDs-and-outerLEDs-arrays)
+* [Example 4:  using the innerLEDs and outerLEDs arrays](https://github.com/gsalaman/DualRingLED/wiki/Example-4:--setting-LEDs-via-the-innerLEDs-and-outerLEDs-arrays)  
+* [Side note - Hardware updates](https://github.com/gsalaman/DualRingLED/wiki/Side-note:--hardware-updates)
 
 ## Resources
 [Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)
