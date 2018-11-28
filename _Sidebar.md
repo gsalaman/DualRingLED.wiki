@@ -8,6 +8,9 @@
 [Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)
 
 ## References
+
+[fill functions](https://github.com/gsalaman/DualRingLED/wiki/fill-functions)
+
 [fillAll](https://github.com/gsalaman/DualRingLED/wiki/fillAll)  
 [fillInner](https://github.com/gsalaman/DualRingLED/wiki/fillInner)  
 [fillOuter](https://github.com/gsalaman/DualRingLED/wiki/fillOuter)  
