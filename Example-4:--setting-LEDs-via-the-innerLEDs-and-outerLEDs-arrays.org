@@ -1,0 +1,14 @@
+In addition to the pre-defined drawing functions, DualRingLED lets the user access LEDs individually, via two arrays:
+
+- innerLEDs is an array of 16 "colors" (CRGB type) that represent the inner ring.  Index 0 is at the top, and they rotate around counter-clockwise, up to index 15.
+- outerLEDs is an array of 24 "colors" (CRGB type) that represent the outer ring.  Index 0 is at the top, and they rotate around clockwise, up to index 23.
+
+Remember that arrays in C are zero-based...hence starting at zero.  DualRingLED.H provides a couple useful defines for populating these arrays:
+#+BEGIN_EXAMPLE
+#define DUAL_RING_NUM_INNER  16
+#define DUAL_RING_NUM_OUTER  24
+#define DUAL_RING_LAST_INNER (DUAL_RING_NUM_INNER - 1)
+#define DUAL_RING_LAST_OUTER (DUAL_RING_NUM_OUTER - 1)
+#+END_EXAMPLE
+
+Let's tweak our previous example to set some of the LEDs by hand.  
