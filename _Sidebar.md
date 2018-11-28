@@ -5,7 +5,7 @@
 * [Example 3:  Streaks and adding motion](https://github.com/gsalaman/DualRingLED/wiki/Example-3:--streaks-and-adding-motion)   
 * [Example 4:  using the innerLEDs and outerLEDs arrays](https://github.com/gsalaman/DualRingLED/wiki/Example-4:--setting-LEDs-via-the-innerLEDs-and-outerLEDs-arrays)  
 * [Side note - Hardware updates](https://github.com/gsalaman/DualRingLED/wiki/Side-note:--hardware-updates)  
-*[Example 5:  syncing the rings](https://github.com/gsalaman/DualRingLED/wiki/Example-5:--syncing-the-rings)
+* [Example 5:  syncing the rings](https://github.com/gsalaman/DualRingLED/wiki/Example-5:--syncing-the-rings)
 
 ## Resources
 [Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)
