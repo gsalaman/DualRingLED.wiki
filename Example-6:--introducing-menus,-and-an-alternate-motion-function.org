@@ -11,7 +11,8 @@ If we wanted to make the motion a little smoother, we could do some modulus math
 | 4 | no |yes |
 | 5 | no |no  |
 
-
+This way there is an equal number of pauses after *every* step...both for the inner ring and outer ring.
+  
 How to do this?  We can use the modulus operator (%)...which gives the remainder of a division.  Here are some examples:
 - 6 % 2 = 0 (6/2=3, remainder 0)
 - 5 % 3 = 2 (5/3=1, remainder 2)
@@ -31,3 +32,88 @@ void moveLightsMod( void )
   if (phase == 6) phase = 0;
 }
 #+END_EXAMPLE
+So now that we've got this, it'd be useful to be able to toggle the "move" methods in run time...that way it'll be easier to see this very slight difference.  We're gonna do that by creating a menu and processing some serial commands.  This means you need to include "SoftwareSerial.h" at the top of your file, and put "Serial.begin" in your setup loop.
+
+I'm gonna make a function that prints our menu for us:
+#+BEGIN_EXAMPLE
+void printMenu( void )
+{
+  Serial.println("1 selects case-style motion");
+  Serial.println("2 selects modulus motion");
+}
+#+END_EXAMPLE
+
+We'll also need a function that processes user input.  I'm gonna use case-switch again here, and print out a useful message if we get something we don't expect.
+#+BEGIN_EXAMPLE
+void userInput( void )
+{
+  char c;
+
+  while (Serial.available())
+  {
+    c = Serial.read();
+
+    switch (c)
+    {
+      case '1':
+        myLights.setRunFunc(moveLights);
+        delayTime = 100;
+        Serial.println("case motion");
+      break;
+
+      case '2':
+        myLights.setRunFunc(moveLightsMod);
+        delayTime = 50;
+        Serial.println("mod motion");
+      break;
+
+      case '\n':
+        // do nothing with returns
+      break;
+
+      default:
+        Serial.println("unrecognized command.");
+        printMenu();
+    }
+  }
+}
+#+END_EXAMPLE
+A few interesting notes:
+- in order to keep the timing the same, we need to change the delay between motion functions.  This is because the "mod" version has 6 "steps" for every 3 that the origional one has...so the mod version needs half the delay.  I've made a global variable delayTime for this...it's defined at the top of the file, right after the "myLights" definition.
+
+#+BEGIN_EXAMPLE
+DualRingLED myLights(LED_PIN);
+int delayTime;
+#+END_EXAMPLE
+
+
+Since we're starting with the original pattern, I'm initializing delayTime in our "initLights" function:
+
+#+BEGIN_EXAMPLE
+void initLights( void )
+{
+  myLights.fillAll(CRGB::Blue);
+  myLights.innerLEDs[0] = CRGB::Green;
+  myLights.outerLEDs[0] = CRGB::Red;
+
+  delayTime=100;
+
+  myLights.setRunFunc(moveLights);
+}
+#+END_EXAMPLE
+
+Finally, in the main loop, we need to call myLights.Run with the previously set delayTime...and also have a call to "userInput" to process anything that's come over the serial port:
+#+BEGIN_EXAMPLE
+void loop()
+{
+    userInput();
+    myLights.run(delayTime);
+}
+#+END_EXAMPLE
+
+
+The full sketch can be found [[https://github.com/gsalaman/dualRing_client/tree/Example_6][here]]...see if you can notice a difference between the two motion methods.  
+
+
+
+
