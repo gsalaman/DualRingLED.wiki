@@ -10,7 +10,6 @@
 ## References
 
 [fill functions](https://github.com/gsalaman/DualRingLED/wiki/fill-functions)  
-
 ["make streak" functions](https://github.com/gsalaman/DualRingLED/wiki/%22make-streak%22-functions)
 
 [fillAll](https://github.com/gsalaman/DualRingLED/wiki/fillAll)  
