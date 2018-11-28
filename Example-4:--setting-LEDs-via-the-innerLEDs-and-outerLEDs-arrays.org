@@ -45,5 +45,4 @@ Here's a play-by-play:
 
 Note I've commented out setting the run function...without it, the LEDs won't move.  Try it this way first, then uncomment the run function...we still have "moveLights" from the previous example that spins both the inner and outer rings clockwise.
 
-
 You can find this sketch [[https://github.com/gsalaman/dualRing_client/tree/Example_4][here]]...and you can play around with it by setting different LEDs to different colors.  And you don't have to do it index-by-index...this is a good way to practice "for" loops.
