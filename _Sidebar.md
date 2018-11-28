@@ -10,7 +10,7 @@
 ## Resources
 [Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)
 
-## References
+## DualRingLED References
 
 * [fill functions](https://github.com/gsalaman/DualRingLED/wiki/fill-functions)  
 * ["make streak" functions](https://github.com/gsalaman/DualRingLED/wiki/%22make-streak%22-functions)  
