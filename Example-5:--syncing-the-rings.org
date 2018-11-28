@@ -1,0 +1,19 @@
+In this example, we're going to get a little more complicated with respect to motion.
+
+If you look back at Example 3, you probably noticed that the inner ring was moving "faster" than the outer ring.  This is because every time through the loop, we rotated *both* rings...and the outer ring has more steps to make a full rotation as compared to the inner.  (24 versus 16).
+
+
+So how could we make these rotate in sync?  Here comes some simple math:  the outer ring has 24 leds to make a full rotation, and the inner has 16.  The ratio between these is 3:2 (reducing 24:16), which means for every two clicks of the inner ring, we need three in the outer.
+
+Great!  How do we do that?  We need to add a state variable to our "move" function...and I'm gonna call it "phase".  It's defined like this:
+
+#+BEGIN_EXAMPLE
+void moveLights( void )
+{
+  static int phase=0;
+#+END_EXAMPLE
+
+
+Note that it is a *static* variable...this means it preserves it's value across function calls.  It's kinda like using a global variable, except that it can *ONLY* be accessed inside this function.  This is a good software practice for a couple reasons:
+- it puts the variable definition closer to where it's used, making it easier to read and understand  
+- it means it can't be modified *OUTSIDE* of it's intended scope...which gives a level of protection
