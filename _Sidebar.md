@@ -1,7 +1,8 @@
 ## Examples
 [Hardware Overview](https://github.com/gsalaman/DualRingLED/wiki/Hardware-Overview)  
 [Example 1:  A simple fill](https://github.com/gsalaman/DualRingLED/wiki/Example-1:--a-simple-fill)  
-[Example 2:  inner and outer fills](https://github.com/gsalaman/DualRingLED/wiki/Example-2:-inner-and-outer-fills)
+[Example 2:  inner and outer fills](https://github.com/gsalaman/DualRingLED/wiki/Example-2:-inner-and-outer-fills)  
+[Example 3:  Streaks and adding motion](https://github.com/gsalaman/DualRingLED/wiki/Example-3:--streaks-and-adding-motion)
 
 ## Resources
 [Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)
