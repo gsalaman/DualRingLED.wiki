@@ -45,3 +45,30 @@ Finally, we need to update "phase" every time through the function:
 
 }
 #+END_EXAMPLE
+
+All that said, the full function looks like this:
+#+BEGIN_EXAMPLE
+void moveLights( void )
+{
+  static int phase=0;
+
+  switch (phase)
+  {
+    case 0: 
+    case 2:
+      myLights.rotateInnerClockwise();
+      myLights.rotateOuterClockwise();
+    break;
+
+    case 1:
+      myLights.rotateOuterClockwise();
+    break;
+
+  }
+
+  phase++;
+
+  if (phase == 3) phase = 0;
+
+}
+#+END_EXAMPLE
