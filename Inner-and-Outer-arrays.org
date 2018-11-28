@@ -1,0 +1,17 @@
+DualRingLED provides two arrays to access the LEDs directly:
+- innerLEDs (length 16)
+- outerLEDs (length 24)
+
+
+innerLEDs are accessed via elements 0 through 15, and go counter-clockwise around the ring.  
+outerLEDs are accessed via elements 0 through 24, and go clockwise around the ring.
+
+
+In addition, the following defines are provided by the DualRingLED.h:
+#+BEGIN_EXAMPLE
+#define DUAL_RING_NUM_INNER  16
+#define DUAL_RING_NUM_OUTER  24
+#define DUAL_RING_LAST_INNER (DUAL_RING_NUM_INNER - 1)
+#define DUAL_RING_LAST_OUTER (DUAL_RING_NUM_OUTER - 1)
+#+END_EXAMPLE
+
