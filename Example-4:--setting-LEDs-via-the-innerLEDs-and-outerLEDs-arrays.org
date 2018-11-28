@@ -12,3 +12,38 @@ Remember that arrays in C are zero-based...hence starting at zero.  DualRingLED.
 #+END_EXAMPLE
 
 Let's tweak our previous example to set some of the LEDs by hand.  
+
+First, we're gonna be doing some more work in "setup()".  We *could* keep adding code there to do our initializations, but since it's gonna be more than a couple lines, it's probably better to make a new function.  Let's call it "initLights"...and call it from setup like so:
+#+BEGIN_EXAMPLE
+void setup()
+{
+    myLights.begin();
+    initLights();
+}
+#+END_EXAMPLE
+
+
+Now, lets make initLights...and set some LEDs by hand.  For this example, we'll set two of the inner ring LEDs to Red and Green, and one of the outer ring LEDs to Red.  That looks like this:
+
+#+BEGIN_EXAMPLE
+void initLights( void )
+{
+  myLights.fillAll(CRGB::Blue);
+  myLights.innerLEDs[0] = CRGB::Green;
+  myLights.innerLEDs[8] = CRGB::Red;
+  myLights.outerLEDs[0] = CRGB::Red;
+
+  //myLights.setRunFunc(moveLights);
+}
+#+END_EXAMPLE
+
+Here's a play-by-play:
+- fill all of the LEDs to be blue
+- set inner index 0 to green
+- set inner index 8 to red,
+- set outer index 0 to red.
+
+Note I've commented out setting the run function...without it, the LEDs won't move.  Try it this way first, then uncomment the run function...we still have "moveLights" from the previous example that spins both the inner and outer rings clockwise.
+
+
+You can find this sketch [[https://github.com/gsalaman/dualRing_client/tree/Example_4][here]]...and you can play around with it by setting different LEDs to different colors.  And you don't have to do it index-by-index...this is a good way to practice "for" loops.
