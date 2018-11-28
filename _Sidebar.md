@@ -15,5 +15,6 @@
 * [fill functions](https://github.com/gsalaman/DualRingLED/wiki/fill-functions)  
 * ["make streak" functions](https://github.com/gsalaman/DualRingLED/wiki/%22make-streak%22-functions)  
 * ["make bump" functions](https://github.com/gsalaman/DualRingLED/wiki/%22make-bump%22-functions)  
-* [Inner and Outer arrays](https://github.com/gsalaman/DualRingLED/wiki/Inner-and-Outer-arrays)
+* [Inner and Outer arrays](https://github.com/gsalaman/DualRingLED/wiki/Inner-and-Outer-arrays)  
+* [rotate functions](https://github.com/gsalaman/DualRingLED/wiki/rotate-functions)
  
