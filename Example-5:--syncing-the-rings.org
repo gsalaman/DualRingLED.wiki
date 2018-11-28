@@ -72,3 +72,20 @@ void moveLights( void )
 
 }
 #+END_EXAMPLE
+
+
+And one last change...to make the motion more obvious, I'm just gonna use a green LED in the middle and a red on the outside, rather than streaks or bumps or something else.  My init function then looks like this:
+
+#+BEGIN_EXAMPLE
+void initLights( void )
+{
+
+  myLights.fillAll(CRGB::Blue);
+  myLights.innerLEDs[0] = CRGB::Green;
+  myLights.outerLEDs[0] = CRGB::Red;
+
+  myLights.setRunFunc(moveLights);
+}
+#+END_EXAMPLE
+
+The full sketch can be found [[https://github.com/gsalaman/dualRing_client/tree/Example_5][here]]
