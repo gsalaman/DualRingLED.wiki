@@ -6,7 +6,6 @@
 * [Example 4:  using the innerLEDs and outerLEDs arrays](https://github.com/gsalaman/DualRingLED/wiki/Example-4:--setting-LEDs-via-the-innerLEDs-and-outerLEDs-arrays)  
 * [Side note - Hardware updates](https://github.com/gsalaman/DualRingLED/wiki/Side-note:--hardware-updates)  
 * [Example 5:  syncing the rings](https://github.com/gsalaman/DualRingLED/wiki/Example-5:--syncing-the-rings)  
-* [Example 6:  menus and alt. motion](https://github.com/gsalaman/DualRingLED/wiki/Example-6:--introducing-menus,-and-an-alternate-motion-function)
 
 ## Resources
 [Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)
