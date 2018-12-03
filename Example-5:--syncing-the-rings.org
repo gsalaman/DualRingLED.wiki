@@ -5,74 +5,60 @@ If you look back at Example 3, you probably noticed that the inner ring was movi
 
 So how could we make these rotate in sync?  Here comes some simple math:  the outer ring has 24 leds to make a full rotation, and the inner has 16.  The ratio between these is 3:2 (reducing 24:16), which means for every two clicks of the inner ring, we need three in the outer.
 
-Great!  How do we do that?  We need to add a state variable to our "move" function...and I'm gonna call it "phase".  It's defined like this:
+Great!  How do we do that?  Well, we've got a couple options.  
+
+** Option 1
+Add a state variable to our "move" function... I'm gonna call it "phase".  It's defined like this:
 
 #+BEGIN_EXAMPLE
 void moveLights( void )
 {
   static int phase=0;
 #+END_EXAMPLE
-
 
 Note that it is a *static* variable...this means it preserves it's value across function calls.  It's kinda like using a global variable, except that it can *ONLY* be accessed inside this function.  This is a good software practice for a couple reasons:
 - it puts the variable definition closer to where it's used, making it easier to read and understand  
 - it means it can't be modified *OUTSIDE* of it's intended scope...which gives a level of protection
 
-So now, how do we use it?  We'll count from 0 to 2 (since I'm a zero-based C guy).  On all phases, we'll increment the outer ring, but we'll only increment the inner ring in phases 0 and 2.  I'm gonna use a case/switch statement, which looks like this:
-#+BEGIN_EXAMPLE
-  switch (phase)
-  {
-    case 0: 
-    case 2:
-      myLights.rotateInnerClockwise();
-      myLights.rotateOuterClockwise();
-    break;
-
-    case 1:
-      myLights.rotateOuterClockwise();
-    break;
-  }
-#+END_EXAMPLE
-
-Yes, there are other ways to write this...could have used the "default" case for 0 and 2, could have used just an "if" statement for phase==1, etc etc.   Feel free to implement this however you'd like.  :)
+So now, how do we use it?  We'll count from 0 to 2 (since I'm a zero-based C guy).  On all phases, we'll rotate the outer ring, but we'll only rotate the inner ring in 2 of the 3 phases.  
 
 
-Finally, we need to update "phase" every time through the function:
-#+BEGIN_EXAMPLE
-  phase++;
+Works fine, but being a perfectionist, there's one thing I don't like about it.  The outer ring moves smoothly (as it rotates each time thorugh), but the inner ring does a "step-step-pause", which causes a little stutter.  Which leads me to:
 
-  if (phase == 3) phase = 0;
+** Option 2
+To make the motion a little smoother, we could do some modulus math...using our 3:2 ratio, the common denominator is "6".  Which means, for every 6 phases, we could do the following:
 
-}
-#+END_EXAMPLE
+| phase |rotate inner|rotate outer|
+|-------+------------+------------|
+| 0 | yes| yes|
+| 1 | no | no |
+| 2 | no |yes |
+| 3 | yes|no  |
+| 4 | no |yes |
+| 5 | no |no  |
 
-All that said, the full function looks like this:
+This way there is an equal number of pauses after *every* step...both for the inner ring and outer ring.
+  
+How to do this?  We can use the modulus operator (%)...which gives the remainder of a division.  Here are some examples:
+- 6 % 2 = 0 (6/2=3, remainder 0)
+- 5 % 3 = 2 (5/3=1, remainder 2)
+- 0 % 5 = 0 (zero mod ANYTHING is 0)
+
+This means we can use % and our phase variable to make the move function look like this:
 #+BEGIN_EXAMPLE
 void moveLights( void )
 {
   static int phase=0;
 
-  switch (phase)
-  {
-    case 0: 
-    case 2:
-      myLights.rotateInnerClockwise();
-      myLights.rotateOuterClockwise();
-    break;
-
-    case 1:
-      myLights.rotateOuterClockwise();
-    break;
-
-  }
+  if (phase % 3 == 0) myLights.rotateInnerClockwise();
+  if (phase % 2 == 0) myLights.rotateOuterClockwise();
 
   phase++;
 
-  if (phase == 3) phase = 0;
-
+  if (phase == 6) phase = 0;
 }
 #+END_EXAMPLE
-
+Note that we're incrementing phase at the end of the function, and if it gets to 6, roll it over to 0.  Because it's a static variable, it maintains it's value between function calls, so it'll cycle from 0 to 5.
 
 And one last change...to make the motion more obvious, I'm just gonna use a green LED in the middle and a red on the outside, rather than streaks or bumps or something else.  My init function then looks like this:
 
