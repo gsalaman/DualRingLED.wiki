@@ -1,15 +1,6 @@
 ## Overview
-Two LED circles.
-Controlled by one wire.
-Hardware
+DualRingLED is a piece of hardware that has two circles of multi-colored lights, programmable through this library to display many patterns and effects.
 
-Built on top of the FastLED library.
+To learn how to use this library, you can walk through the examples on the toolbar to the right...or you can just jump in using the function references.
 
-## Programming Flow:
-Create a DualRingLED object, passing in the control pin.
-###
-Set up initial state of the lights, using the utility functions.
-###
-Make a "run" function, that will alter the lights each time through the loop.
-###
-Call the "run" function in the main loop.
+This library is built on top of the FastLED library; you can use those functions directly to access the LEDs if you choose.
