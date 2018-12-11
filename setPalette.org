@@ -1,0 +1,29 @@
+This function sets the palette used for various member functions.  If no palette is specified, the following default palette is used:
+
+#+BEGIN_EXAMPLE
+const TProgmemPalette16 defaultPalette PROGMEM = 
+{
+  CRGB::Black,
+  CRGB::Black,
+  CRGB::Black,
+  CRGB::Black,
+
+  CRGB::Blue,
+  CRGB::Red,
+  CRGB::Yellow,
+  CRGB::Blue,
+
+  CRGB::Blue,
+  CRGB::Red,
+  CRGB::Yellow,
+  CRGB::Blue,
+
+  CRGB::Blue,
+  CRGB::Red,
+  CRGB::Yellow,
+  CRGB::Blue
+};
+#+END_EXAMPLE
+
+** Prototype
+void setPalette( CRGBPalette16 palette );
