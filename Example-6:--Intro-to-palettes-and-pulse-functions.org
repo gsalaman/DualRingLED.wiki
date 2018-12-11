@@ -27,7 +27,26 @@ const TProgmemPalette16 myPalette PROGMEM =
 };
 #+END_EXAMPLE
 
-Don't worry too much about that header block...you can cut-and-paste this palette and tweak the colors however you'd like.  The important bit in the header is *myPalette*; that is the user-defined name for how we'll reference this palette.  All the rest (const TProgmemPalette16 and PROGMEM) tell the program to store this palette in flash memory rather than ram...which conserves RAM for our sketch.
+Don't worry too much about that header block...you can cut-and-paste this palette and tweak the colors however you'd like.  The important bit in the header is *myPalette*; that is the user-defined name for how we'll reference this palette.  All the rest (const TProgmemPalette16 and PROGMEM) tell the program to store this palette in flash memory rather than ram...which conserves RAM for our sketch.  The only other thing to worry about is making sure your definition has sixteen colors in it.
 
+Now that we've got a palette, let's use it.  DualRingLED provides three "pulse" functions; these pulse the inner, outer, and both rings through all the colors in the palette.  We'll get a little fancy in this example...let's make a counter-clockwise streak in the outer ring (using what we've learned in previous examples) and cycle the inner ring through our palette colors.  Here's what that run function looks like:
+#+BEGIN_EXAMPLE
+void pulseLights( void )
+{
+  myLights.pulseInner();
+  myLights.rotateOuterCounterClockwise();
+}
+#+END_EXAMPLE
 
+In our init function, we've got to let DualRingLED know that we want to use our palette...we can use the setPalette function to do that.  We'll also define that streak.
+#+BEGIN_EXAMPLE
+void initLights( void )
+{
+  myLights.setPalette(myPalette);
+  myLights.makeOuterCounterClockwiseStreak(8, CRGB::Green, CRGB::Red);
+  myLights.setRunFunc(pulseLights);
+}
+#+END_EXAMPLE
+
+The whole sketch can be found [[https://github.com/gsalaman/dualRing_client/tree/Example_6][here]]
 
