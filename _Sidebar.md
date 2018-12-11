@@ -8,8 +8,8 @@
 * [Example 5:  syncing the rings](https://github.com/gsalaman/DualRingLED/wiki/Example-5:--syncing-the-rings)  
 
 ## Resources
-[Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)
-[Pre-defined palettes](https://github.com/gsalaman/DualRingLED/wiki/Pre-defined-palettes)
+* [Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)  
+* [Pre-defined palettes](https://github.com/gsalaman/DualRingLED/wiki/Pre-defined-palettes)
 
 ## DualRingLED References
 
