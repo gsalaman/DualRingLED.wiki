@@ -1,0 +1,33 @@
+To support various color combinations, the FastLED library provides support for something called "palettes"...basically a collection of colors.  
+
+A palette contains 256 "virtual" colors, which it creates by taking 16 user-specified colors, and creating smooth transitions.  Here's a really simple definition example; this pallete will alternate between red and green.  This means the entries in-between red and green will blend back and forth, going through yellow in the process.
+
+#+BEGIN_EXAMPLE
+const TProgmemPalette16 myPalette PROGMEM = 
+{
+  CRGB::Red,
+  CRGB::Green,
+  CRGB::Green,
+  CRGB::Red,
+  
+  CRGB::Red,
+  CRGB::Green,
+  CRGB::Green,
+  CRGB::Red,
+  
+  CRGB::Red,
+  CRGB::Green,
+  CRGB::Green,
+  CRGB::Red,
+  
+  CRGB::Red,
+  CRGB::Green,
+  CRGB::Green,
+  CRGB::Red
+};
+#+END_EXAMPLE
+
+Don't worry too much about that header block...you can cut-and-paste this palette and tweak the colors however you'd like.  The important bit in the header is *myPalette*; that is the user-defined name for how we'll reference this palette.  All the rest (const TProgmemPalette16 and PROGMEM) tell the program to store this palette in flash memory rather than ram...which conserves RAM for our sketch.
+
+
+
