@@ -9,6 +9,7 @@
 
 ## Resources
 [Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)
+[Pre-defined palettes](https://github.com/gsalaman/DualRingLED/wiki/Pre-defined-palettes)
 
 ## DualRingLED References
 
