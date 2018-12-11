@@ -18,4 +18,5 @@
 * ["make bump" functions](https://github.com/gsalaman/DualRingLED/wiki/%22make-bump%22-functions)  
 * [Inner and Outer arrays](https://github.com/gsalaman/DualRingLED/wiki/Inner-and-Outer-arrays)  
 * [rotate functions](https://github.com/gsalaman/DualRingLED/wiki/rotate-functions)  
+* [Setting Palette](https://github.com/gsalaman/DualRingLED/wiki/setPalette)  
 * [pulse functions](https://github.com/gsalaman/DualRingLED/wiki/Pulse-Functions)
