@@ -13,5 +13,76 @@ void moveLights( void )
 ** Default Palette
 We can use this with a "setPalette" like we did in the previous example, or, if we don't choose a palette, DualRingLED will use it's default palette....it cycles between black (off), blue, red, and yellow.  We'll use this default palette for this example.
 
-** Delays
-One thing you may have noticed from previous examples is that the call to the run function inside the main loop has an optional delay parameter...it's a number that indicates how many milliseconds to pause between loop iterations.  The lower the number, the "faster" the pattern will update.  If you don't specify this parameter, DualRingLED calls the run function without any delay.
+** Delays and adding simple user input
+Remember in "example 3" how we specified a delay for the run function?   Wouldn't it be cool to be able to change that on the fly, so we could speed up or slow down our pattern?  To do that, we need a variable, rather than a constant inside of the run function.  We'll call it "loop_delay"...here's what it looks like in the loop:
+#+BEGIN_EXAMPLE
+void loop()
+{
+    user_input();    
+    myLights.run(loop_delay);
+}
+#+END_EXAMPLE
+..but that means we need to define it.  I'm gonna use a global variable for it, and make a couple helpful defines for bounds checking...which looks like:
+#+BEGIN_EXAMPLE
+#define MIN_DELAY 10
+#define MAX_DELAY 200
+
+int loop_delay=100;
+#+END_EXAMPLE
+
+Note that I'm picking 100 ms as our "default" value, and making 10 ms the quickest we can update, and 200 ms the slowest.
+
+Now that we've got those delays, we need a way to change them.  Did you notice the "user_input()" function call right above the run function?  It's gonna use the serial library to process user input via the serial monitor.  We'll use the plus-sign (+) to add delay (slowing the loop down) and the minus-sign (-) to remove delay (speeding it up).   We'll also use the #defines for MIN_DELAY and MAX_DELAY to make sure the number doesn't get too big (or small).  
+
+Here's what that user_input function looks like:
+#+BEGIN_EXAMPLE
+void user_input( void )
+{
+  char c;
+
+  while (Serial.available())
+  {
+    c = Serial.read();
+
+    switch (c)
+    {
+      case '+':
+        if (loop_delay < MAX_DELAY) loop_delay += 10;
+        Serial.print("Current delay: ");
+        Serial.println(loop_delay);   
+      break;
+
+      case '-':
+        if (loop_delay > MIN_DELAY) loop_delay -= 10;
+        Serial.print("Current delay: ");
+        Serial.println(loop_delay);   
+      break;
+
+      case '\n':
+        //do nothing
+      break;
+
+      default:
+        Serial.print("Unrecognized input: ");
+        Serial.println(c);
+        print_menu();
+    }     
+  }
+}
+#+END_EXAMPLE
+A couple notes here:
+- The serial monitor sends a string of characters to our arduino whenever the user hits "enter"...which means it'll also send that enter character.  This corresponds to that '\n'...we want to ignore those.  
+- If the user inputs a command we don't recognize, we want to let them know, and print out a helpful menu to let them know what is allowed.  That function looks like this:
+#+BEGIN_EXAMPLE
+void print_menu( void )
+{
+  Serial.println("+ to slow down, - to speed up");
+  Serial.print("Current delay: ");
+  Serial.println(loop_delay);
+  
+}
+#+END_EXAMPLE
+We'll also call that function from init, so that they see it when they connect their serial monitor. 
+
+Give it a try...the full sketch can be found 
+
