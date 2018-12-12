@@ -21,4 +21,5 @@
 * [Inner and Outer arrays](https://github.com/gsalaman/DualRingLED/wiki/Inner-and-Outer-arrays)  
 * [rotate functions](https://github.com/gsalaman/DualRingLED/wiki/rotate-functions)  
 * [Setting Palette](https://github.com/gsalaman/DualRingLED/wiki/setPalette)  
-* [pulse functions](https://github.com/gsalaman/DualRingLED/wiki/Pulse-Functions)
+* [pulse functions](https://github.com/gsalaman/DualRingLED/wiki/Pulse-Functions)  
+* [Waterfall pattern](https://github.com/gsalaman/DualRingLED/wiki/Waterfall-pattern)
