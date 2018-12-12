@@ -84,5 +84,5 @@ void print_menu( void )
 #+END_EXAMPLE
 We'll also call that function from init, so that they see it when they connect their serial monitor. 
 
-Give it a try...the full sketch can be found 
+Give it a try...the full sketch can be found [[https://github.com/gsalaman/dualRing_client/tree/example_7][here]]
 
