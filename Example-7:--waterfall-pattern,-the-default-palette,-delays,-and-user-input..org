@@ -1,3 +1,4 @@
+** Waterfall Pattern
 In addition to the pulse functions, DualRingLED also provides for a "waterfall" pattern.  This pattern uses the selected palette, and cycles the colors from the top of both rings to the bottom, creating a wash-down "waterfall" effect.
 
 Pretty simple to use...the run function looks like this:
@@ -9,5 +10,8 @@ void moveLights( void )
 }
 #+END_EXAMPLE
 
+** Default Palette
 We can use this with a "setPalette" like we did in the previous example, or, if we don't choose a palette, DualRingLED will use it's default palette....it cycles between black (off), blue, red, and yellow.  We'll use this default palette for this example.
 
+** Delays
+One thing you may have noticed from previous examples is that the call to the run function inside the main loop has an optional delay parameter...it's a number that indicates how many milliseconds to pause between loop iterations.  The lower the number, the "faster" the pattern will update.  If you don't specify this parameter, DualRingLED calls the run function without any delay.
