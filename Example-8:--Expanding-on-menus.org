@@ -21,3 +21,60 @@ Because of this, our sketch is gonna get a little crowded.  I'm going to put som
  *===========================================================*/
 [code goes here]
 #+END_EXAMPLE
+
+
+* Pattern Functions
+
+We're going to start by defining three patterns:
+- a "fill" pattern, based on example 1.
+- a "waterfall" pattern, based on example 7.
+- an "unsynced clockwise" pattern, based on example 3.
+
+Previously, we've been using pretty generic names for our run functions...something like "moveLights".  We're now going to need unique names for these, as we need a separate move function for each pattern.  
+
+For our fill pattern, I'm going to pick an interesting color:  Black.  This will turn *off* all of our LEDs.  We don't need a move function for this (as nothing is on), and the init function looks like this:
+#+BEGIN_EXAMPLE
+ /*  Pattern: Blackout.  Turn off all leds. */
+void init_blackout( void )
+{
+  myLights.fillAll(CRGB::Black);
+  myLights.setRunFunc(NULL);
+  Serial.println("Blackout selected");
+}
+#+END_EXAMPLE
+Note that I'm doing a helpful "print" whenever we init this pattern...you'll see why in a minute.
+
+The next one is our waterfall pattern...close to example 7, with a name change:
+#+BEGIN_EXAMPLE
+/*  Pattern:  Waterfall.  From example 7, cascading colors */
+void move_waterfall( void )
+{
+  myLights.waterfall();
+}
+
+void init_waterfall( void )
+{
+    myLights.setRunFunc(move_waterfall);
+    Serial.println("Waterfall selected");
+}
+#+END_EXAMPLE 
+
+Finally, a tweak on example 3.   We're going to have two things moving clockwise in an unsynced manner...a streak on the inner, and a "bump" on the outer ring.  It looks like this:
+#+BEGIN_EXAMPLE
+/* Pattern:  Clockwise unsynced */
+void move_clockwise_unsynced( void )
+{
+  myLights.rotateInnerClockwise();
+  myLights.rotateOuterClockwise();
+}
+
+void init_clockwise_unsynced( void )
+{
+  myLights.makeInnerClockwiseStreak(6, CRGB::Blue, CRGB::Red);
+  myLights.makeOuterBump(4, CRGB::Blue, CRGB::Red);
+  myLights.setRunFunc(move_clockwise_unsynced);
+  
+}
+#+END_EXAMPLE
+
+A bump gets set up like a streak...the first color specified is the "background" color, the second the "Bump" color.  Bump size is how big the fade is on both sides of the bump, so a bump size of 4 creates a bump that's actually 8 LEDs in length.
