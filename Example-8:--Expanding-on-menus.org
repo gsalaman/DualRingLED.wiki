@@ -78,3 +78,69 @@ void init_clockwise_unsynced( void )
 #+END_EXAMPLE
 
 A bump gets set up like a streak...the first color specified is the "background" color, the second the "Bump" color.  Bump size is how big the fade is on both sides of the bump, so a bump size of 4 creates a bump that's actually 8 LEDs in length.
+* Menu Functions
+Now that we've got our patterns ready to go, we can incorporate them into our menus.  We'll use numbers to select the patterns:  0 for black, 1 for waterfall, and 2 for clockwise unsynced.  This means print_menu looks like this now:
+
+#+BEGIN_EXAMPLE
+void print_menu( void )
+{
+  Serial.println("+ to slow down, - to speed up");
+  Serial.print("Current delay: ");
+  Serial.println(loop_delay);
+  Serial.println("0 to select Blackout pattern");
+  Serial.println("1 to select Waterfall pattern");
+  Serial.println("2 to select clockwise unsynced");
+}
+#+END_EXAMPLE
+
+Then, to actually process these numbers, we need to add them to the case statement in "user_input", and call the appropriate init function:
+#+BEGIN_EXAMPLE
+void user_input( void )
+{
+  char c;
+
+  while (Serial.available())
+  {
+    c = Serial.read();
+
+    switch (c)
+    {
+      case '+':
+        if (loop_delay < MAX_LOOP_DELAY) loop_delay += 10;
+        Serial.print("Current delay: ");
+        Serial.println(loop_delay);   
+      break;
+
+      case '-':
+        if (loop_delay > MIN_LOOP_DELAY) loop_delay -= 10;
+        Serial.print("Current delay: ");
+        Serial.println(loop_delay);   
+      break;
+
+      case '0':
+        init_blackout();
+      break;
+
+      case '1':
+        init_waterfall();
+      break;
+
+      case '2':
+        init_clockwise_unsynced();
+      break;
+        
+      case '\n':
+        //do nothing
+      break;
+
+      default:
+        Serial.print("Unrecognized input: ");
+        Serial.println(c);
+        print_menu();
+    }     
+  }
+}
+#+END_EXAMPLE
+Note we don't have to set up the run function in here, as the init function does that for us.  Also note that the init function will do that "print", so that we get feedback after we select a certain pattern.
+
+The full sketch can be found 
