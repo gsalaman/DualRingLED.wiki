@@ -158,4 +158,9 @@ void setup()
 
 loop() hasn't changed.
 
-The full sketch can be found 
+The full sketch can be found [[https://github.com/gsalaman/dualRing_client/tree/example_8][here]].  You can add your own patterns to the menus by:
+
+- make an init function
+- make a move function
+- pick a character and add it to the case statement for your pattern, calling the appropriate init function when selected
+- add that character to our helpful "print_menu"
