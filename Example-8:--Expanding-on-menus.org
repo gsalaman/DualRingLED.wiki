@@ -34,7 +34,7 @@ Previously, we've been using pretty generic names for our run functions...someth
 
 For our fill pattern, I'm going to pick an interesting color:  Black.  This will turn *off* all of our LEDs.  We don't need a move function for this (as nothing is on), and the init function looks like this:
 #+BEGIN_EXAMPLE
- /*  Pattern: Blackout.  Turn off all leds. */
+/*  Pattern: Blackout.  Turn off all leds. */
 void init_blackout( void )
 {
   myLights.fillAll(CRGB::Black);
