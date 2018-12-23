@@ -143,4 +143,19 @@ void user_input( void )
 #+END_EXAMPLE
 Note we don't have to set up the run function in here, as the init function does that for us.  Also note that the init function will do that "print", so that we get feedback after we select a certain pattern.
 
+* Main functions
+Our "loop" and "setup" functions are already pretty much ready to go...I'm going to do one change in "setup".  When we boot the arduino, I want it to start with the waterfall pattern (because that one is my favorite).  This means setup looks like this:
+#+BEGIN_EXAMPLE
+void setup()
+{
+    Serial.begin(9600);
+    myLights.begin();
+    init_waterfall();
+    print_menu();
+
+}
+#+END_EXAMPLE
+
+loop() hasn't changed.
+
 The full sketch can be found 
