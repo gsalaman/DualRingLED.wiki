@@ -1,0 +1,23 @@
+In this example, we're going to expand on the menu concept to add the ability to select which pattern we want to display.  We'll use some slightly modified versions of some of the patterns we've already developed.
+
+In order to do this, we're going to make pairs of functions for each pattern:  
+- an init function that gets called when we select the pattern to do any pre-setup for the leds
+- a move function that becomes our "run" function
+
+Because of this, our sketch is gonna get a little crowded.  I'm going to put some "signposts" in it so that as we're browsing, we can see which functions are "pattern based" (the move and init functions), which ones are "menu based" (for our user input), and which ones are our "main" functions (Arduino's setup and loop).  These are just going to be comment blocks, and I'm gonnna format them like this:
+#+BEGIN_EXAMPLE
+/*=============================================
+ * Pattern functions
+ *=============================================*/
+[code goes here]
+
+/*=============================================
+ * MENU functions
+ *=============================================*/
+[code goes here]
+
+/*============================================================
+ * Main Functions
+ *===========================================================*/
+[code goes here]
+#+END_EXAMPLE
