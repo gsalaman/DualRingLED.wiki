@@ -27,4 +27,5 @@ void init_tick_pattern( void )
 #+END_EXAMPLE
 A couple notes here:
 - The outer ring will be a clockwise streak of length 8.  This streak starts at 0, so a length of 8 puts the "head" of the streak at index 7...hence setting tick_outer_pos to 7.
-
+- The inner ring will just be a red ring with a green dot...and that dot is at position 0.  Note we're setting tick_inner_pos to 0 here.  
+- Don't worry about "tick_inner_delay" yet...we'll get to that.
