@@ -1,0 +1,30 @@
+In this example, we're going to explore relative motion between the two rings.  This will require a little more advanced coding that what we've been doing thus far, but I'll explain it step-by-step.
+
+The effect we'll achieve is the outer ring rotating around, and "pushing" an led on the inner ring every time it passes.  To do this, we need to keep track of where the inner and outer rings are.  I'm going to add this to our menu concept; I'm gonna call it the "tick" pattern.  I'm gonna start by making two global variables; one each to keep track of the ring positions:
+
+#+BEGIN_EXAMPLE
+int tick_inner_pos;
+int tick_outer_pos;
+#+END_EXAMPLE
+
+
+In keeping with our previous conventions, I'll make an "init_tick_pattern" function that looks like this:
+
+#+BEGIN_EXAMPLE
+void init_tick_pattern( void )
+{
+  myLights.makeOuterClockwiseStreak(8, CRGB::Red, CRGB::Green);
+  myLights.fillInner(CRGB::Red);
+  myLights.innerLEDs[0] = CRGB::Green;
+  
+  tick_inner_pos = 0;
+  tick_outer_pos = 7;
+  tick_inner_delay = 0;
+
+  myLights.setRunFunc(move_tick_pattern);
+  Serial.println("Tick pattern selected");
+}
+#+END_EXAMPLE
+A couple notes here:
+- The outer ring will be a clockwise streak of length 8.  This streak starts at 0, so a length of 8 puts the "head" of the streak at index 7...hence setting tick_outer_pos to 7.
+
