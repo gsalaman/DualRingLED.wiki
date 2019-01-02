@@ -42,4 +42,58 @@ void move_tick_pattern( void )
 #+END_EXAMPLE
 Remember that modulo returns the remainder...and DUAL_RING_NUM_OUTER is 24.  This means if tick_outer_pos is anything from 1 to 23 after the increment, doing the next modulo step will also return 1 to 23.  Once it hits 24, the remainder becomes 0.
 
+The next step:  if our outer ring "touches" the inner ring, we want to push the inner ring forward.  This is a little tricky, as we have to map the inner led indexes (which go from 0 to 15 counter-clockwise) to the outer indexes (which go from 0 to 23 clockwise!)  And, since there are different numbers of LEDs in the inner and outer ring, there's some rounding involved.  Fortunately, the DualRingLED library will do all that for us...it has a function called "touching".  You pass an inner and outer index, and it return true if it considers those indexes "touching"; otherwise it returns false.  Here's part of that inner code:
+
+#+BEGIN_EXAMPLE
+      if (DualRingLED_touching(tick_inner_pos, tick_outer_pos))
+      {
+        myLights.rotateInnerClockwise();
+        tick_inner_pos--;
+        if (tick_inner_pos == -1) tick_inner_pos = DUAL_RING_LAST_INNER; 
+        
+      }
+#+END_EXAMPLE
+If we consider the positions "touching", we'll rotate the inner ring clockwise.  There's a tricky bit here...clockwise on the inner ring *decreases* our index rather than increases...so we have to decrement tick_inner_pos.  Note in this case, I'm using the "if" method rather than the modulo method...if we went to -1, that means we've got a roll-over, and the index should *really* be 15 (DUAL_RING_LAST_INNER).
+
+This is all well and good, but it has an issue.  The outer ring will rotate until it "touches" the  inner ring, and then it increments the inner ring.  On the next iteration through, the outer ring will again be touching the innner ring, and will push both.  Same for the next...maybe with a slight delay because of the rounding issue.  The end result:  instead of the outer ring "ticking over" the inner ring, we have two rings in sync.
+
+So how do we solve this?  Well, once the outer ring "pushes over" the inner ring, we want to wait a little bit before letting it push the inner ring again (which will let the outer ring "pass" the inner ring).  Enter that "tick_inner_delay" variable...and our complete function looks like this:
+
+#+BEGIN_EXAMPLE
+
+void move_tick_pattern( void )
+{
+    myLights.rotateOuterClockwise();
+    tick_outer_pos++;
+    tick_outer_pos = tick_outer_pos % DUAL_RING_NUM_OUTER;
+    
+    // without tick_inner_delay, the outer ring would continue to "push" the inner ring, as
+    // they would continue to be "touching".  By putting in a delay, we're
+    // enabling the outer ring to "pass" the inner ring, but still nudge it by one.
+    if (tick_inner_delay == 0)
+    {
+      if (DualRingLED_touching(tick_inner_pos, tick_outer_pos))
+      {
+        myLights.rotateInnerClockwise();
+        tick_inner_pos--;
+        if (tick_inner_pos == -1) tick_inner_pos = DUAL_RING_LAST_INNER; 
+        tick_inner_delay = 1;
+      }
+    }
+    else
+    {
+        tick_inner_delay++;
+        if (tick_inner_delay == TICK_INNER_WAIT) tick_inner_delay = 0;
+    }
+}
+#+END_EXAMPLE
+Note that we're only pushing the inner ring if "tick_inner_delay" is zero...and if it isn't, we'll increment it a few times (up to TICK_INNER_WAIT; 3 in this case) until letting it push again.
+
+Finally, move_tick_pattern and init_tick_pattern need to be added to our user_input function, and print_menu needs to be updated as well.  Since we've done this before, I'll leave that as an exercise to the user.  :)
+
+The full sketch can be found [[https://github.com/gsalaman/dualRing_client/tree/example_9][here]].  
+
+
+
+
 
