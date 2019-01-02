@@ -29,3 +29,17 @@ A couple notes here:
 - The outer ring will be a clockwise streak of length 8.  This streak starts at 0, so a length of 8 puts the "head" of the streak at index 7...hence setting tick_outer_pos to 7.
 - The inner ring will just be a red ring with a green dot...and that dot is at position 0.  Note we're setting tick_inner_pos to 0 here.  
 - Don't worry about "tick_inner_delay" yet...we'll get to that.
+
+Next, let's look at the move function.  We'll break it into steps.
+First step:  rotate the outer ring.  We've got a library function for that, and since we're going clockwise the outer indexes increase.  We have to worry about roll-over...when the index gets to 23, the next index is 0, not 24.  We could use an "if" statement here, but I'm going to use modulo math instead.  Here's what that looks like:
+
+#+BEGIN_EXAMPLE
+void move_tick_pattern( void )
+{
+    myLights.rotateOuterClockwise();
+    tick_outer_pos++;
+    tick_outer_pos = tick_outer_pos % DUAL_RING_NUM_OUTER;
+#+END_EXAMPLE
+Remember that modulo returns the remainder...and DUAL_RING_NUM_OUTER is 24.  This means if tick_outer_pos is anything from 1 to 23 after the increment, doing the next modulo step will also return 1 to 23.  Once it hits 24, the remainder becomes 0.
+
+
