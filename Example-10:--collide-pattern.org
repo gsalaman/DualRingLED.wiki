@@ -33,6 +33,7 @@ void init_collide_outer( void )
 Note that we aren't actually drawing the streaks here...we're gonna let the run function do that.  It will do all the heavy lifting...in the following steps:
 - Black out both rings (so that we "erase" any previous streaks)
 - Draw the two streaks at the appropriate indexes.  Fortunately, we've got a helper function to do that...it will deal with any rollover in the LED arrays themselves.
+- Update the "remembered" indexes, accounting for rollover in each direction.
 Here it is:
 #+BEGIN_EXAMPLE
 void move_collide_outer( void )
