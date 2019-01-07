@@ -1,0 +1,3 @@
+Up until now, we've generally followed a generic flow when doing a pattern:
+- Set up the pattern LEDs
+- rotate them in some way
