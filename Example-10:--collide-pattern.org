@@ -1,3 +1,58 @@
 Up until now, we've generally followed a generic flow when doing a pattern:
 - Set up the pattern LEDs
 - rotate them in some way
+
+We can do lots of cool stuff with that, but it's limited in that the LEDs in a ring are "fixed".  What if we wanted something where they aren't fixed?  For example, what if, in the outer ring, we wanted two streaks...one going clockwise, and one going counter-clockwise.  To do so, we can't simply rotate the ring...we're going to have to do a "draw" concept.
+  Here's the theory:
+
+- There will be two streaks in the outer ring...one going clockwise, one going counter-clockwise.
+- We'll need to keep track of the position of each streak, much like in the previous example where we were keeping track of the outer and inner "head" positions.
+- In each iteration through the run function, we'll draw the two streaks with the "remembered" indexes.  
+- We'll then update the indexes (plus-one) for the clockwise streak, minus-one for the counter-clockwise streak...accounting for the array roll-overs (much like in the previous example)
+
+So, for starters, we need two globals to keep track of position:
+#+BEGIN_EXAMPLE
+int clockwise_streak_index;
+int counter_clockwise_streak_index;
+#+END_EXAMPLE
+
+Then, for the init function, we black out both rings, and set the two indexes:
+#+BEGIN_EXAMPLE
+void init_collide_outer( void )
+{
+    myLights.fillAll(CRGB::Black);
+    
+    clockwise_streak_index=0;
+    counter_clockwise_streak_index=0;
+
+    myLights.setRunFunc(move_collide_outer);
+    
+    Serial.println("Outer collide selected");
+}
+#+END_EXAMPLE
+Note that we aren't actually drawing the streaks here...we're gonna let the run function do that.  It will do all the heavy lifting...in the following steps:
+- Black out both rings (so that we "erase" any previous streaks)
+- Draw the two streaks at the appropriate indexes.  Fortunately, we've got a helper function to do that...it will deal with any rollover in the LED arrays themselves.
+Here it is:
+#+BEGIN_EXAMPLE
+void move_collide_outer( void )
+{
+  myLights.fillOuter(CRGB::Black);
+  
+  myLights.drawOuterCounterClockwiseStreak(counter_clockwise_streak_index, 5, CRGB::Red, CRGB::Blue);
+  myLights.drawOuterClockwiseStreak(clockwise_streak_index, 5, CRGB::Red, CRGB::Blue);
+
+  clockwise_streak_index++;
+  if (clockwise_streak_index > DUAL_RING_NUM_OUTER) clockwise_streak_index = 0;
+
+  counter_clockwise_streak_index--;
+  if (counter_clockwise_streak_index < 0) counter_clockwise_streak_index = DUAL_RING_NUM_OUTER - 1;
+}
+#+END_EXAMPLE
+Note this time I'm doing the "if" statement to both roll-over checks; I could have done the modulus method (like in example 9) instead.  
+
+Finally, we add the pattern to our menu, which I'm leaving as an exercise for the reader. 
+
+The full sketch can be found
+
+
