@@ -53,6 +53,6 @@ Note this time I'm doing the "if" statement to both roll-over checks; I could ha
 
 Finally, we add the pattern to our menu, which I'm leaving as an exercise for the reader. 
 
-The full sketch can be found
+The full sketch can be found [[https://github.com/gsalaman/dualRing_client/tree/example_10][here]]
 
 
