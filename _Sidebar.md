@@ -9,7 +9,8 @@
 * [Example 6:  palettes and pulses](https://github.com/gsalaman/DualRingLED/wiki/Example-6:--Intro-to-palettes-and-pulse-functions)  
 * [Example 7:  Waterfall pattern, default palette, delays, and user input](https://github.com/gsalaman/DualRingLED/wiki/Example-7:--waterfall-pattern,-the-default-palette,-delays,-and-user-input.)  
 * [Example 8:  Expanding on menus](https://github.com/gsalaman/DualRingLED/wiki/Example-8:--Expanding-on-menus)  
-* [Example 9:  Relative motion](https://github.com/gsalaman/DualRingLED/wiki/Example-9:--Relative-Motion)
+* [Example 9:  Relative motion](https://github.com/gsalaman/DualRingLED/wiki/Example-9:--Relative-Motion)  
+* [Example 10:  Collide pattern](https://github.com/gsalaman/DualRingLED/wiki/Example-10:--collide-pattern)
 
 ## Resources
 * [Colors](https://github.com/gsalaman/DualRingLED/wiki/Colors)  
